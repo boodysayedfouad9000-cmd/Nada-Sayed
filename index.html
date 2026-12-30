@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nada Sayed | Graphic Designer</title>
+<style>
+:root{--bg:#0e0b1a;--card:#1a1530;--a:#ff4d8d;--b:#7c5cff;--t:#f4f1ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 30px;background:#0e0b1acc;backdrop-filter:blur(10px);z-index:10}
+nav b{font-size:20px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+nav a,nav button{color:var(--t);margin:0 8px;text-decoration:none;background:none;border:1px solid #fff3;padding:6px 12px;border-radius:20px;cursor:pointer;font-size:14px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;perspective:900px;position:relative}
+.cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:spin 10s linear infinite;margin-bottom:50px}
+.cube div{position:absolute;width:120px;height:120px;border:2px solid var(--a);background:#ff4d8d22}
+.cube div:nth-child(1){transform:translateZ(60px)}.cube div:nth-child(2){transform:rotateY(180deg) translateZ(60px)}
+.cube div:nth-child(3){transform:rotateY(90deg) translateZ(60px)}.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(60px)}
+.cube div:nth-child(5){transform:rotateX(90deg) translateZ(60px)}.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(60px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.hero h1{font-size:clamp(36px,7vw,80px);background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+.hero p{margin-top:10px;opacity:.8;font-size:20px}
+section{padding:90px 8%}
+h2{font-size:32px;margin-bottom:30px;border-right:5px solid var(--a);padding-right:12px}
+[dir=ltr] h2{border-right:0;border-left:5px solid var(--a);padding-right:0;padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;perspective:1000px}
+.vgrid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{background:var(--card);border-radius:16px;padding:14px;transition:transform .15s;transform-style:preserve-3d;box-shadow:0 10px 30px #0006;position:relative}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+.card iframe,.card video{width:100%;height:200px;border:0;border-radius:10px;background:#000}
+.card h3{margin:10px 0 4px}.card p{opacity:.75;font-size:14px}
+.del{position:absolute;top:8px;left:8px;background:#e33;color:#fff;border:0;border-radius:50%;width:28px;height:28px;cursor:pointer;display:none}
+.admin .del,.admin .adminbox{display:block}
+.adminbox{display:none;background:var(--card);padding:18px;border-radius:14px;margin-bottom:24px;border:1px dashed var(--b)}
+.adminbox input,.adminbox textarea{width:100%;margin:6px 0;padding:10px;border-radius:8px;border:1px solid #fff3;background:#0e0b1a;color:var(--t)}
+.adminbox button{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#fff;padding:10px 20px;border-radius:20px;cursor:pointer;margin-top:6px}
+footer{text-align:center;padding:30px;opacity:.6}
+.blob{position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(90px);opacity:.35;animation:fl 8s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(60px,-60px)}}
+</style>
+</head>
+<body>
+<nav>
+ <b>Nada Sayed</b>
+ <div><a href="#about" data-i="n_about">عني</a><a href="#work" data-i="n_work">أعمالي</a><a href="#videos" data-i="n_videos">فيديوهات</a><a href="#contact" data-i="n_contact">تواصل</a>
+ <button onclick="toggleLang()">EN / عربي</button><button onclick="login()">Admin</button></div>
+</nav>
+
+<div class="hero">
+ <div class="blob" style="background:var(--a);top:10%;right:10%"></div>
+ <div class="blob" style="background:var(--b);bottom:10%;left:10%"></div>
+ <div class="cube"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+ <h1>Nada Sayed</h1>
+ <p data-i="role">مصممة جرافيك</p>
+</div>
+
+<section id="about">
+ <h2 data-i="n_about">عني</h2>
+ <div class="adminbox"><textarea id="aboutTxt" rows="4"></textarea><button onclick="saveAbout()">حفظ</button></div>
+ <p id="aboutOut" style="line-height:2;font-size:18px"></p>
+</section>
+
+<section id="work">
+ <h2 data-i="n_work">أعمالي</h2>
+ <div class="adminbox">
+  <input id="wt" placeholder="عنوان العمل / Title">
+  <textarea id="wd" rows="2" placeholder="وصف / Description"></textarea>
+  <input id="wf" type="file" accept="image/*">
+  <button onclick="addWork()">إضافة عمل</button>
+ </div>
+ <div class="grid" id="works"></div>
+</section>
+
+<section id="videos">
+ <h2 data-i="n_videos">فيديوهات</h2>
+ <div class="adminbox">
+  <input id="vt" placeholder="عنوان الفيديو / Title">
+  <input id="vu" placeholder="لينك يوتيوب أو فيميو أو ملف mp4">
+  <button onclick="addVideo()">إضافة فيديو</button>
+ </div>
+ <div class="grid vgrid" id="vids"></div>
+</section>
+
+<div id="extra"></div>
+
+<section id="contact">
+ <h2 data-i="n_contact">تواصل</h2>
+ <div class="adminbox">
+  <input id="st" placeholder="عنوان قسم جديد / New section title">
+  <textarea id="sb" rows="3" placeholder="المحتوى / Content"></textarea>
+  <button onclick="addSection()">إضافة قسم جديد</button>
+ </div>
+ <p id="contactOut" style="font-size:18px"></p>
+ <div class="adminbox"><input id="cIn" placeholder="إيميل / رقم / لينك"><button onclick="saveContact()">حفظ</button></div>
+</section>
+<footer>© Nada Sayed</footer>
+
+<script>
+const ADMIN="Nada Sayed";
+const T={ar:{n_about:"عني",n_work:"أعمالي",n_videos:"فيديوهات",n_contact:"تواصل",role:"مصممة جرافيك"},
+         en:{n_about:"About",n_work:"Work",n_videos:"Videos",n_contact:"Contact",role:"Graphic Designer"}};
+const L=k=>JSON.parse(localStorage.getItem(k)||"null");
+const S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let lang=L("lang")||"ar", works=L("works")||[], vids=L("vids")||[], secs=L("secs")||[];
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[lang][e.dataset.i]);
+}
+function toggleLang(){lang=lang=="ar"?"en":"ar";S("lang",lang);applyLang()}
+function login(){
+ if(document.body.classList.contains("admin")){document.body.classList.remove("admin");sessionStorage.removeItem("adm");return}
+ const n=prompt("Admin name:");
+ if(n&&n.trim().toLowerCase()==ADMIN.toLowerCase()){document.body.classList.add("admin");sessionStorage.setItem("adm","1")}
+ else alert("Wrong name");
+}
+function tilt(c){
+ c.onmousemove=e=>{const r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`rotateY(${x*20}deg) rotateX(${-y*20}deg) scale(1.04)`};
+ c.onmouseleave=()=>c.style.transform="";
+}
+function embed(u){
+ let m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+ if(m)return `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe>`;
+ m=u.match(/vimeo\.com\/(\d+)/);
+ if(m)return `<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen></iframe>`;
+ return `<video src="${u}" controls></video>`;
+}
+function render(){
+ aboutOut.textContent=L("about")||"اكتبي هنا نبذة عنك من لوحة الأدمن.";
+ contactOut.textContent=L("contact")||"";
+ aboutTxt.value=L("about")||"";
+ const g=document.getElementById("works");g.innerHTML="";
+ works.forEach((w,i)=>{
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<button class="del" onclick="delWork(${i})">×</button>${w.img?`<img src="${w.img}">`:""}<h3></h3><p></p>`;
+  c.querySelector("h3").textContent=w.t;c.querySelector("p").textContent=w.d;
+  tilt(c);g.appendChild(c)});
+ const vg=document.getElementById("vids");vg.innerHTML="";
+ vids.forEach((v,i)=>{
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<button class="del" onclick="delVideo(${i})">×</button>${embed(v.u)}<h3></h3>`;
+  c.querySelector("h3").textContent=v.t;
+  vg.appendChild(c)});
+ const ex=document.getElementById("extra");ex.innerHTML="";
+ secs.forEach((s,i)=>{const e=document.createElement("section");
+  e.innerHTML=`<h2></h2><p style="line-height:2;font-size:18px"></p><button class="del" style="position:static" onclick="delSec(${i})">×</button>`;
+  e.querySelector("h2").textContent=s.t;e.querySelector("p").textContent=s.b;ex.appendChild(e)});
+}
+function resize(file,cb){
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const m=900,s=Math.min(1,m/im.width),c=document.createElement("canvas");
+  c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(file)}
+function addWork(){
+ const t=wt.value,d=wd.value,f=wf.files[0];
+ const done=img=>{works.push({t,d,img});try{S("works",works)}catch(e){alert("المساحة امتلأت");works.pop()}render();wt.value=wd.value=wf.value=""};
+ f?resize(f,done):done("")}
+function delWork(i){works.splice(i,1);S("works",works);render()}
+function addVideo(){if(!vu.value)return;vids.push({t:vt.value,u:vu.value.trim()});S("vids",vids);vt.value=vu.value="";render()}
+function delVideo(i){vids.splice(i,1);S("vids",vids);render()}
+function addSection(){if(!st.value)return;secs.push({t:st.value,b:sb.value});S("secs",secs);st.value=sb.value="";render()}
+function delSec(i){secs.splice(i,1);S("secs",secs);render()}
+function saveAbout(){S("about",aboutTxt.value);render()}
+function saveContact(){S("contact",cIn.value);render()}
+applyLang();render();
+if(sessionStorage.getItem("adm"))document.body.classList.add("admin");
+</script>
+</body>
+</html>
